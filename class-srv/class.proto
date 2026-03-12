@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package class;
+
+option go_package = "./class";
+
+message AddClassReq {
+  string ClassName = 1;  //课程名称
+  string ClassType = 2;  //课程类型
+  string ClassTime = 3;  //课程时间
+  string Teacher = 4;    //讲师
+  float Price = 5;       //价格
+}
+
+message AddClassResp {
+  string classId = 1;
+}
+
+service Class {
+  rpc AddClass(AddClassReq) returns (AddClassResp);
+}
